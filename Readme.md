@@ -1,14 +1,32 @@
-Reprendre la démarche de cette vidéo montant comment créer un micro service qui permet des gérer des comptes bancaires. : https://www.youtube.com/watch?v=2-qIoZcvhAw
+# Bank Account Microservice
 
-Travail à faire :
-1. Créer un projet Spring Boot avec les dépendances Web, Spring Data JPA, H2, Lombok
-2. Créer l'entité JPA Compte
-3. Créer l'interface CompteRepository basée sur Spring Data
-4. Tester la couche DAO
-5. Créer le Web service Restfull qui permet de gérer des comptes
-6. Tester le web micro-service en utilisant un client REST comme Postman
-7. Générer et tester le documentation Swagger de des API Rest du Web service
-8. Exposer une API Restful en utilisant Spring Data Rest en exploitant des projections
-9. Créer les DTOs et Mappers
-10. Créer la couche Service (métier) et du micro service
-11. Créer un Web service GraphQL pour ce Micro-service en utilisant cette vidéo : https://www.youtube.com/watch?v=FsdR09jlqaE
+Ce projet reprend la démarche présentée dans les vidéos données en consigne afin de créer un micro-service Spring Boot permettant de gérer des comptes bancaires.
+
+## Fonctionnalités principales
+
+1. **Spring Boot & dépendances** : Projet Maven Spring Boot avec Web, Spring Data JPA, H2, Lombok, Spring Data REST, Spring GraphQL et SpringDoc OpenAPI.
+2. **Entité `Compte`** : Gestion des comptes bancaires avec type, solde, statut et date de création.
+3. **Spring Data JPA** : Repository `CompteRepository` exposé également via Spring Data REST avec une projection partielle.
+4. **Tests DAO & service** : Tests unitaires pour valider les opérations JPA et la couche service.
+5. **API RESTful** : Contrôleur `CompteRestController` pour les opérations CRUD, avec gestion des erreurs et validation.
+6. **Swagger / OpenAPI** : Documentation générée automatiquement via SpringDoc, disponible sur `/swagger-ui.html` après démarrage de l'application.
+7. **Spring Data REST** : Endpoints HAL automatiques avec projections et recherche par type (`/comptes/search/byType?type=COURANT`).
+8. **DTOs & Mapper** : DTOs de requête et réponse avec un mapper centralisé.
+9. **Couche service** : `CompteService` et son implémentation pour isoler la logique métier.
+10. **GraphQL** : API GraphQL (queries/mutations) définie dans `src/main/resources/graphql/comptes.graphqls`.
+
+## Exécution
+
+```bash
+mvn spring-boot:run
+```
+
+L'application démarre sur `http://localhost:8080` avec une base de données en mémoire (H2). L'interface H2 est accessible via `/h2-console`.
+
+## Tests
+
+```bash
+mvn test
+```
+
+> Selon votre environnement, Maven peut nécessiter l'accès à Maven Central pour télécharger les dépendances.

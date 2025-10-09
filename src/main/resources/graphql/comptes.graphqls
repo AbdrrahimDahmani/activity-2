@@ -1,0 +1,24 @@
+type Query {
+    comptes: [Compte!]!
+    compte(id: ID!): Compte!
+}
+
+type Mutation {
+    createCompte(request: CompteRequest!): Compte!
+    updateCompte(id: ID!, request: CompteRequest!): Compte!
+    deleteCompte(id: ID!): Boolean!
+}
+
+type Compte {
+    id: ID!
+    type: String!
+    solde: Float!
+    status: String!
+    createdAt: String!
+}
+
+input CompteRequest {
+    type: String!
+    solde: Float!
+    status: String!
+}
