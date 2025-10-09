@@ -23,6 +23,16 @@ mvn spring-boot:run
 
 L'application démarre sur `http://localhost:8080` avec une base de données en mémoire (H2). L'interface H2 est accessible via `/h2-console`.
 
+## Via Docker
+
+Construire et lancer le service avec Docker Compose :
+
+```bash
+docker compose up --build
+```
+
+L'application sera accessible sur `http://localhost:8080`.
+
 ## Tests
 
 ```bash
